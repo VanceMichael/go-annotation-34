@@ -135,6 +135,9 @@ func Score(ev Event, run model.Run) (Result, error) {
 	if err := run.Validate(); err != nil {
 		return Result{}, err
 	}
+	if ev.Rubric == nil {
+		return Result{}, fmt.Errorf("%w: 赛项 %s 未配置评分细则", model.ErrRubricMissing, ev.ID)
+	}
 	if err := ev.Rubric.Validate(); err != nil {
 		return Result{}, err
 	}
